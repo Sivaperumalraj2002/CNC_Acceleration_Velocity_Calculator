@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CNC Acceleration Calculator with Percentage</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f4f4;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 20px;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      background: #eef;
+      border-radius: 4px;
+      min-height: 30px;
+    }
+    .note {
+      font-size: 12px;
+      color: #555;
+      margin-top: 10px;
+    }
+    code {
+      background: #eee;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CNC Acceleration Calculator</h1>
+    <p>
+      Formula used:<br>
+      <code>a = V² / (2 × (P × L))</code><br>
+      where P = (percentage / 100).
+    </p>
+
+    <label for="length">Total move length L (e.g. mm):</label>
+    <input type="number" id="length" placeholder="Enter length (L)" step="0.0001">
+
+    <label for="speed">Target speed V (e.g. mm/s):</label>
+    <input type="number" id="speed" placeholder="Enter target speed (V)" step="0.0001">
+
+    <label for="percentage">Percentage of distance for acceleration (%):</label>
+    <input type="number" id="percentage" placeholder="e.g. 20" step="0.01">
+
+    <button type="button" onclick="calculateAcceleration()">Calculate Acceleration</button>
+
+    <div class="result" id="result">
+      Enter values above and click "Calculate Acceleration".
+    </div>
+
+    <p class="note">
+      ⚙️ Units: if L is in mm and V in mm/s, result is in mm/s².
+    </p>
+  </div>
+
+  <script>
+    function calculateAcceleration() {
+      const lengthValue = document.getElementById('length').value;
+      const speedValue = document.getElementById('speed').value;
+      const percentageValue = document.getElementById('percentage').value;
+      const resultDiv = document.getElementById('result');
+
+      const L = parseFloat(lengthValue);
+      const V = parseFloat(speedValue);
+      const percentage = parseFloat(percentageValue);
+
+      // Basic validation
+      if (isNaN(L) || isNaN(V) || isNaN(percentage)) {
+        resultDiv.textContent = "❗ Please enter numeric values for length, speed, and percentage.";
+        return;
+      }
+
+      if (L <= 0 || V <= 0 || percentage <= 0) {
+        resultDiv.textContent = "❗ Length, speed, and percentage must be greater than zero.";
+        return;
+      }
+
+      // Convert percentage to fraction P (e.g. 20% -> 0.20)
+      const P = percentage / 100.0;
+
+      // Acceleration distance s = P * L
+      const s = P * L;
+
+      // a = V^2 / (2 * s)
+      const a = (V * V) / (2 * s);
+
+      resultDiv.textContent =
+        "Required acceleration a = " + a.toFixed(3) + " (units: length/s²)"
+        + "  [L = " + L + ", V = " + V + ", P = " + percentage + "%]";
+    }
+  </script>
+</body>
+</html>
